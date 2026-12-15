@@ -418,3 +418,9 @@ a{color:inherit;text-decoration:none}
   body{background:#fff;color:#000}
   .hero,.section-dark{background:#fff;color:#000}
 }
+
+/* صورة الهيرو الشخصية — دائرية بنفس مقاس الدايرة */
+.art-orb img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center;
+  border-radius:50%;
+}
