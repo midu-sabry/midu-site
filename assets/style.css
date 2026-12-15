@@ -468,7 +468,7 @@ a.project-cover{text-decoration:none}
 
 /* كارت فيديو المونتاج */
 .project-video .video-cover{
-  position:relative;padding:0;overflow:hidden;
+  position:relative;padding:0;overflow:hidden;aspect-ratio:4/5;
   background:linear-gradient(150deg,#241f18,#100d09);
 }
 .video-cover::after{display:none}
