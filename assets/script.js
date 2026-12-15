@@ -83,7 +83,55 @@
     sections.forEach(function (section) { navObserver.observe(section); });
   }
 
-  /* ---- 5) السنة في الفوتر ---- */
+  /* ---- 5) نسخ رقم الدعم ---- */
+  var copyBtn = document.querySelector('.support-copy');
+  if (copyBtn) {
+    var note = document.querySelector('.support-note');
+    var label = copyBtn.textContent;
+    var timer = null;
+
+    function setState(ok) {
+      copyBtn.textContent = ok ? 'اتنسخ ✓' : 'انسخ يدوي: ' + copyBtn.getAttribute('data-copy');
+      if (note) note.textContent = ok ? 'الرقم اتنسخ على جهازك' : 'مقدرتش أنسخ تلقائيًا، انسخه من الزر';
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        copyBtn.textContent = label;
+        if (note) note.textContent = '';
+      }, 2600);
+    }
+
+    function legacyCopy(value) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        setState(ok);
+      } catch (err) {
+        setState(false);
+      }
+    }
+
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          setState(true);
+        }, function () {
+          legacyCopy(value);
+        });
+      } else {
+        legacyCopy(value);
+      }
+    });
+  }
+
+  /* ---- 6) السنة في الفوتر ---- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
