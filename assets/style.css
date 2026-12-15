@@ -451,3 +451,17 @@ a{color:inherit;text-decoration:none}
   .support-text{flex:1 1 auto}
   .support-copy{width:100%;justify-content:center}
 }
+
+/* كارت مشروع فيه أكتر من لينك */
+a.project-cover{text-decoration:none}
+.project-body h3 a{color:inherit;text-decoration:none}
+.project-body h3 a:hover{color:var(--green-700)}
+.project-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.project-foot .project-link{margin-top:0;padding-top:0}
+.project-link a{color:inherit;text-decoration:none}
+.project-mini{
+  font-size:12.5px;font-weight:700;color:var(--green-800);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  transition:border-color .2s ease,background .2s ease;
+}
+.project-mini:hover{border-color:var(--green-700);background:rgba(20,80,63,.05)}
