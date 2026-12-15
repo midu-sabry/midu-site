@@ -86,47 +86,64 @@
   /* ---- 5) نسخ رقم الدعم ---- */
   var copyBtn = document.querySelector('.support-copy');
   if (copyBtn) {
-    var note = document.querySelector('.support-note');
-    var label = copyBtn.textContent;
-    var timer = null;
+    var copyNote = document.querySelector('.support-note');
+    var copyLabel = copyBtn.textContent;
+    var copyTimer = null;
 
-    function setState(ok) {
+    var showCopyState = function (ok) {
       copyBtn.textContent = ok ? 'اتنسخ ✓' : 'انسخ يدوي: ' + copyBtn.getAttribute('data-copy');
-      if (note) note.textContent = ok ? 'الرقم اتنسخ على جهازك' : 'مقدرتش أنسخ تلقائيًا، انسخه من الزر';
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(function () {
-        copyBtn.textContent = label;
-        if (note) note.textContent = '';
+      if (copyNote) copyNote.textContent = ok ? 'الرقم اتنسخ على جهازك' : 'مقدرتش أنسخ تلقائيًا، انسخه من الزر';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        copyBtn.textContent = copyLabel;
+        if (copyNote) copyNote.textContent = '';
       }, 2600);
-    }
-
-    function legacyCopy(value) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = value;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        setState(ok);
-      } catch (err) {
-        setState(false);
-      }
-    }
+    };
 
     copyBtn.addEventListener('click', function () {
       var value = copyBtn.getAttribute('data-copy') || '';
+      var settled = false;
+
+      function settle(ok) {
+        if (settled) return;
+        settled = true;
+        showCopyState(ok);
+      }
+
+      function legacyCopy() {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {
+          ok = false;
+        }
+        settle(ok);
+      }
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(function () {
-          setState(true);
-        }, function () {
-          legacyCopy(value);
-        });
+        try {
+          navigator.clipboard.writeText(value).then(function () {
+            settle(true);
+          }, function () {
+            legacyCopy();
+          });
+        } catch (err) {
+          legacyCopy();
+        }
+        setTimeout(function () {
+          if (!settled) legacyCopy();
+        }, 1000);
       } else {
-        legacyCopy(value);
+        legacyCopy();
       }
     });
   }
