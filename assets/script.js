@@ -148,7 +148,28 @@
     });
   }
 
-  /* ---- 6) السنة في الفوتر ---- */
+  /* ---- 6) فيديو كارت المونتاج ---- */
+  var cardVideo = document.querySelector('.card-video');
+  if (cardVideo) {
+    var soundBtn = document.querySelector('.video-sound');
+    var tryPlay = function () {
+      var p = cardVideo.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    tryPlay();
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function () {
+        cardVideo.muted = !cardVideo.muted;
+        var on = !cardVideo.muted;
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', on ? 'كتم صوت الفيديو' : 'تشغيل صوت الفيديو');
+        soundBtn.textContent = on ? 'كتم الصوت' : 'الصوت';
+        if (cardVideo.paused) tryPlay();
+      });
+    }
+  }
+
+  /* ---- 7) السنة في الفوتر ---- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

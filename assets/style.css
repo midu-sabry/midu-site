@@ -465,3 +465,21 @@ a.project-cover{text-decoration:none}
   transition:border-color .2s ease,background .2s ease;
 }
 .project-mini:hover{border-color:var(--green-700);background:rgba(20,80,63,.05)}
+
+/* كارت فيديو المونتاج */
+.project-video .video-cover{
+  padding:0;background:linear-gradient(150deg,#241f18,#100d09);
+}
+.video-cover::after{display:none}
+.card-video{
+  width:100%;height:100%;display:block;object-fit:contain;background:#0b0b0a;
+}
+.video-sound{
+  position:absolute;inset-inline-start:12px;bottom:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;font:inherit;
+  font-size:12.5px;font-weight:700;color:#fffdf6;
+  background:rgba(8,32,25,.74);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:6px 13px;cursor:pointer;
+}
+.video-sound:hover{background:rgba(8,32,25,.9)}
+.video-sound[aria-pressed="true"]{border-color:var(--gold-2);color:var(--gold-2)}
